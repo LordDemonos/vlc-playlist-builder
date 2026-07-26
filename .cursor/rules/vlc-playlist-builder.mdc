@@ -1,0 +1,33 @@
+---
+description: VLC Playlist Builder V1 — product constraints and UI direction
+alwaysApply: true
+---
+
+# VLC Playlist Builder (V1)
+
+Portable Windows Electron + React + TypeScript tool: scan video roots → live-filter → export VLC `.m3u`/`.m3u8`.
+
+## Non-negotiable
+
+- **Export integrity:** Save MUST use only the currently visible filtered set (`visibleResults`). Never export the full `library` or any hidden/unfiltered list. Snapshot visible paths at click time.
+- **Empty save:** Block with a clear error; write no file.
+- **Scan:** Async in the main process; UI stays responsive; report scanned / kept / skipped; skip locked paths without crashing.
+- **Dedupe:** Absolute normalized paths.
+- **Filter:** Case-insensitive substring on filename; optional full-path match. Library survives query changes (no rescan to refine).
+- **Playlist:** UTF-8 `.m3u` / `.m3u8`, absolute paths.
+
+## UI
+
+- One screen: roots, search, results, playlist actions.
+- **Dark mode only** for V1 — charcoal/zinc surfaces, muted secondary text, single restrained accent for primary actions. No light theme, no purple-glow “AI slop,” no dashboard chrome.
+- Virtualize large result lists. Show Library / Showing / Skipped counts.
+- Minimal native menu: File + Edit only (View/DevTools in unpackaged builds).
+- Export may include `#EXTVLCOPT` for display mode (default / windowed / fullscreen).
+
+## Out of scope (do not build)
+
+In-app playback, metadata editing, XnView, cloud sync, Regex search (V1).
+
+## Source of truth
+
+Follow `TECHNICAL_IMPLEMENTATION_PLAN.md`. Track work in `task_plan.md` / `progress.md`.
