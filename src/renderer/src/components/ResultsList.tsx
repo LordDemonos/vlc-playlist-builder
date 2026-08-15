@@ -4,9 +4,15 @@ import type { MediaItem } from '../../../shared/types'
 
 type ResultsListProps = {
   items: readonly MediaItem[]
+  selectedPaths: ReadonlySet<string>
+  onTogglePath: (path: string) => void
 }
 
-export function ResultsList({ items }: ResultsListProps): React.JSX.Element {
+export function ResultsList({
+  items,
+  selectedPaths,
+  onTogglePath
+}: ResultsListProps): React.JSX.Element {
   const parentRef = useRef<HTMLDivElement>(null)
   const virtualizer = useVirtualizer({
     count: items.length,
@@ -35,10 +41,11 @@ export function ResultsList({ items }: ResultsListProps): React.JSX.Element {
         {virtualizer.getVirtualItems().map((virtualRow) => {
           const item = items[virtualRow.index]
           if (!item) return null
+          const selected = selectedPaths.has(item.path)
           return (
             <div
               key={item.path}
-              className="result-row"
+              className={`result-row${selected ? ' selected' : ''}`}
               style={{
                 position: 'absolute',
                 top: 0,
@@ -46,6 +53,9 @@ export function ResultsList({ items }: ResultsListProps): React.JSX.Element {
                 width: '100%',
                 transform: `translateY(${virtualRow.start}px)`
               }}
+              onClick={() => onTogglePath(item.path)}
+              role="option"
+              aria-selected={selected}
             >
               <div className="name" title={item.filename}>
                 {item.filename}

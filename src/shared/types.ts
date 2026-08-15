@@ -46,8 +46,11 @@ export type AppSettings = {
   displayMode: DisplayMode
 }
 
-/** Export MUST accept this type only — never MediaItem[] from the full library. */
+/** Live filter view only — not the export source (V1.1+). */
 export type VisibleResultSet = readonly MediaItem[]
+
+/** Ordered playlist staging queue — sole Save/export source (V1.1+). */
+export type PlaylistQueue = readonly MediaItem[]
 
 export type ScanCompletePayload = {
   generation: number
@@ -56,7 +59,7 @@ export type ScanCompletePayload = {
 }
 
 export type ExportRequest = {
-  /** Absolute paths from the visible filtered set only */
+  /** Absolute paths from the playlist queue snapshot only */
   paths: string[]
   filenames: string[]
   destination: string

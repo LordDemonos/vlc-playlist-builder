@@ -14,7 +14,7 @@ describe('writeM3uPlaylist', () => {
     })
     expect(result.ok).toBe(false)
     if (!result.ok) {
-      expect(result.error).toMatch(/empty playlist/i)
+      expect(result.error).toMatch(/empty playlist|queue first/i)
     }
   })
 

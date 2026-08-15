@@ -69,32 +69,41 @@ function registerIpc(): void {
 
   ipcMain.handle('dialog:selectFolder', async () => {
     const settings = getSettings()
-    const result = await dialog.showOpenDialog(mainWindow!, {
-      title: 'Select video folder',
-      defaultPath: settings.lastBrowseFolder ?? undefined,
-      properties: ['openDirectory']
-    })
-    if (result.canceled || result.filePaths.length === 0) return null
-    const folder = result.filePaths[0]!
-    setLastBrowseFolder(folder)
-    return folder
+    try {
+      const result = await dialog.showOpenDialog(mainWindow!, {
+        title: 'Select video folder',
+        defaultPath: settings.lastBrowseFolder ?? undefined,
+        properties: ['openDirectory']
+      })
+      if (result.canceled || result.filePaths.length === 0) return null
+      const folder = result.filePaths[0]!
+      setLastBrowseFolder(folder)
+      return folder
+    } finally {
+      // Native dialogs on Windows can leave the BrowserWindow without keyboard focus.
+      mainWindow?.focus()
+    }
   })
 
   ipcMain.handle('dialog:savePlaylist', async (_event, defaultName: string) => {
     const settings = getSettings()
-    const result = await dialog.showSaveDialog(mainWindow!, {
-      title: 'Save VLC playlist',
-      defaultPath: settings.lastSaveFolder
-        ? join(settings.lastSaveFolder, defaultName)
-        : defaultName,
-      filters: [
-        { name: 'M3U8 Playlist', extensions: ['m3u8'] },
-        { name: 'M3U Playlist', extensions: ['m3u'] }
-      ]
-    })
-    if (result.canceled || !result.filePath) return null
-    setLastSaveFolder(dirname(result.filePath))
-    return result.filePath
+    try {
+      const result = await dialog.showSaveDialog(mainWindow!, {
+        title: 'Save VLC playlist',
+        defaultPath: settings.lastSaveFolder
+          ? join(settings.lastSaveFolder, defaultName)
+          : defaultName,
+        filters: [
+          { name: 'M3U8 Playlist', extensions: ['m3u8'] },
+          { name: 'M3U Playlist', extensions: ['m3u'] }
+        ]
+      })
+      if (result.canceled || !result.filePath) return null
+      setLastSaveFolder(dirname(result.filePath))
+      return result.filePath
+    } finally {
+      mainWindow?.focus()
+    }
   })
 
   ipcMain.handle('scan:start', async (_event, roots: ScanRoot[]): Promise<ScanCompletePayload> => {

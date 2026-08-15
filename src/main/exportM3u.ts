@@ -17,14 +17,14 @@ function extVlcOptForDisplayMode(mode: DisplayMode): string | null {
 }
 
 /**
- * Writes a UTF-8 M3U playlist from an explicit visible path list.
- * Callers MUST pass only the currently visible filtered set.
+ * Writes a UTF-8 M3U playlist from an explicit path list.
+ * Callers MUST pass only a snapshot of the playlist queue (never the full library / un-added filter view).
  */
 export async function writeM3uPlaylist(request: ExportRequest): Promise<ExportResult> {
   const { paths, filenames, destination, displayMode = 'default' } = request
 
   if (paths.length === 0) {
-    return { ok: false, error: 'Cannot save an empty playlist. Refine your search or scan a folder first.' }
+    return { ok: false, error: 'Cannot save an empty playlist. Add items to the queue first.' }
   }
 
   if (paths.length !== filenames.length) {
