@@ -1,5 +1,21 @@
 # Progress Log
 
+## Session: 2026-08-09 (V1.2 Playlist Queue)
+
+### Playlist queue implementation
+- **Status:** complete
+- Actions taken:
+  - Persisted `docs/PLAN-playlist-queue.md`; synced tech plan + task/findings/progress
+  - Implemented `playlistQueue` helpers + Hidden Queue tests (18 tests green)
+  - UI: collapsible roots, result selection, queue pane, Add/Save from queue
+  - Updated integrity rules, README, export empty-queue copy
+  - `npm test`, `npm run typecheck`, `npm run build` green
+- Files created/modified:
+  - `docs/PLAN-playlist-queue.md`
+  - `src/shared/playlistQueue.ts`, `playlistQueue.test.ts`
+  - `src/renderer/src/App.tsx`, `ResultsList.tsx`, `PlaylistQueueList.tsx`, `styles.css`
+  - `.cursorrules`, `.cursor/rules/vlc-playlist-builder.mdc`, `README.md`, `exportM3u.ts`
+
 ## Session: 2026-07-26 (implementation)
 
 ### Sprint 1–3 build-out

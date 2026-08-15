@@ -1,9 +1,34 @@
-node_modules
-out
-release
-dist
-.DS_Store
-*.log
-.vscode
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build & packaging output ----
+out/          # electron-vite compile output
+release/      # electron-builder (portable .exe) output
+dist/         # generic bundler output (safety net)
+
+# ---- TypeScript incremental build ----
 *.tsbuildinfo
+
+# ---- Test coverage ----
+coverage/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
 electron-install.log
+
+# ---- Environment / secrets ----
+.env
+.env.*
+!.env.example
+*.local
+
+# ---- Linter cache ----
+.eslintcache
+
+# ---- Editor / OS cruft ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

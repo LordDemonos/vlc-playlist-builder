@@ -421,3 +421,13 @@ Agent guidance also lives in `.cursor/rules/vlc-playlist-builder.mdc` (`alwaysAp
 ## 8. Suggested next step
 
 Approve this plan (and stack choice: **Electron + React + TypeScript**), then start **Sprint 1.1** scaffolding and the scanner module with unit tests for `filterLibrary` and skip/dedupe behavior.
+
+---
+
+## 9. V1.2 — Playlist Queue / Staging
+
+V1 exported the live filter view. V1.2 introduces a **session-only playlist queue**: search → Add → search again → Add → Save exports the queue only.
+
+**Canonical plan:** [`docs/PLAN-playlist-queue.md`](docs/PLAN-playlist-queue.md)
+
+**Integrity:** Save MUST snapshot `playlistQueue` at click time — never `library` or un-added `visibleResults`.

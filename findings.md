@@ -6,8 +6,9 @@
 - Deduplicate by absolute path
 - Skip inaccessible/locked files gracefully
 - Case-insensitive live filter on filename; optional full-path match
-- **Export only the visible filtered set** (no leaky/full-library default)
-- Refine search and save repeatedly without rescanning
+- **V1:** Export only the visible filtered set (superseded by the V1.2 queue)
+- **V1.2:** Export only the **playlist queue** (items explicitly Added); filter is independent
+- Refine search and add repeatedly without rescanning; Save from queue
 - UTF-8 `.m3u` / `.m3u8` with absolute paths
 - Remember last browse + last save folders
 - Block empty playlist save with clear error
@@ -28,10 +29,11 @@
 |----------|-----------|
 | Electron + React + TypeScript | Aligns with JS workspace; strong Windows packaging; clear FS isolation in main |
 | Scanner in main process, batched async walk | UI responsiveness; centralize permission/error handling |
-| Dual buffers: `library` + `visibleResults` | Structural guard against leaky export |
+| Dual buffers: `library` + `visibleResults` | Filter browse path (V1) |
+| Triple path: + `playlistQueue` (V1.2) | Accumulate adds; Save binds only to queue |
 | Substring `includes`, not Regex (V1) | Predictable UX; fewer escaping bugs; adequate perf |
 | Absolute paths only in M3U (V1) | Dedup identity + VLC path resolution across CWDs |
-| Snapshot visible set at Save click | Prevents race if user types during export |
+| Snapshot queue at Save click | Prevents race if user types/adds during export |
 | Tauri deferred | Smaller binary attractive later; not default for this JS-first greenfield |
 | Dark mode only (V1) | Media-tool aesthetic; fewer theme bugs; user-requested |
 | `.cursor/rules/vlc-playlist-builder.mdc` alwaysApply | Keeps integrity + dark UI + out-of-scope in every agent session |

@@ -1,21 +1,21 @@
-# VLC Playlist Builder (V1)
+# VLC Playlist Builder (V1.1)
 
-Follow `.cursor/rules/vlc-playlist-builder.mdc` and `TECHNICAL_IMPLEMENTATION_PLAN.md`.
+Follow `.cursor/rules/vlc-playlist-builder.mdc` and `docs/PLAN-playlist-queue.md`.
 
 ## Non-negotiable
-- Export ONLY the visible filtered set (`visibleResults`). Snapshot at Save click. Never export full `library`.
-- Block empty playlist saves with a clear error.
-- Async scan in main process; report scanned / kept / skipped; skip locked paths without crashing.
-- Dedupe by absolute normalized paths.
+- Export ONLY a snapshot of the **playlist queue** at Save click. Never export full `library` or un-added filter results.
+- Block empty queue saves with a clear error.
+- Async scan in main process; report scanned / kept / skipped; skip locked paths without crashing. Queue survives rescan.
+- Dedupe by absolute path (scan + queue add).
 - Case-insensitive filename substring filter; optional full-path match. Library survives query changes.
 - UTF-8 `.m3u` / `.m3u8` with absolute paths.
 
 ## UI
-- One screen: roots, search, results, actions.
+- One screen: collapsible roots, search/results, playlist queue, actions.
 - Dark mode only — charcoal/zinc, muted secondary text, one restrained accent. No light theme, no purple glow.
-- Virtualize large lists. Show Library / Showing / Skipped.
+- Virtualize large lists. Show Library / Showing / Queue / Skipped.
 - Minimal app menu (File + Edit; View/DevTools only in unpackaged builds).
 - Optional VLC display mode on export: default / windowed (`no-fullscreen`) / fullscreen via `#EXTVLCOPT`.
 
 ## Out of scope
-In-app playback, metadata editing, XnView, cloud sync, Regex search (V1).
+In-app playback, metadata editing, XnView, cloud sync, Regex search, persisting queue across relaunch.
